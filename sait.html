@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Търсене на адреси в България</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-map-marker-alt"></i>
+                <h1>Търсене на адреси в България</h1>
+            </div>
+            <p class="subtitle">Намерете адреси и места в цялата страна</p>
+        </header>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input
+                            type="text"
+                            id="address-input"
+                            class="search-input"
+                            placeholder="Въведете адрес (например: София, бул. Витоша)"
+                            autocomplete="off"
+                            aria-label="Търсене на адрес"
+                        >
+                        <button id="clear-btn" class="clear-btn" aria-label="Изчисти текста">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="suggestions-container" class="suggestions-container"></div>
+                </div>
+
+                <div class="instructions">
+                    <p><i class="fas fa-lightbulb"></i> Започнете да пишете адрес и ще получите предложения в реално време</p>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <div class="results-header">
+                    <h2 id="results-title">Намерени адреси</h2>
+                    <div class="results-count">
+                        <span id="results-count">0</span> резултата
+                    </div>
+                </div>
+
+                <div id="loading-indicator" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <p>Търсене на адреси...</p>
+                </div>
+
+                <div id="results-container" class="results-container">
+                    <div class="empty-state">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Няма намерени резултати</h3>
+                        <p>Въведете адрес в полето за търсене, за да започнете</p>
+                    </div>
+                </div>
+
+                <div id="error-message" class="error-message hidden">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p>Възникна грешка при търсенето. Моля, опитайте отново.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Използва <a href="https://developers.arcgis.com/rest/services-reference/geocode-service.htm" target="_blank" rel="noopener">ArcGIS Geocoding Service</a></p>
+            <p class="copyright">© 2023 Търсачка за адреси в България</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
